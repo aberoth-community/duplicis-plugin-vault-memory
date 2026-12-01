@@ -3,19 +3,7 @@
   flex-direction: column;
   gap: 12px;
   padding: 12px;
-  height: 100%;
-  overflow-y: auto;
-  scrollbar-width: thin;
   color: inherit;
-}
-.vault-memory header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.vault-memory h2 {
-  font-size: 1.1em;
-  font-weight: 600;
 }
 .vault-memory label {
   display: flex;
