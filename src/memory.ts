@@ -84,8 +84,11 @@ function readHistory(value: unknown): Record<string, QuantitySeries> | undefined
       points.some((point, index) => index > 0 && point.time < points[index - 1].time)
     )
       continue
-    result[key] = {
-      label: series.label,
+    // Earlier versions kept the comma before a trailing "and" in labels.
+    const clean = (text: string) => text.replace(/,+$/, '')
+    if (result[clean(key)]) continue
+    result[clean(key)] = {
+      label: clean(series.label),
       category: series.category,
       points,
       delta:
@@ -128,10 +131,30 @@ export function quantityEntries(text: string) {
 export function categoryItems(text: string) {
   const detail = text.match(/^Your (?:guild )?vault contains[^\n:]*[:\n]\s*([\s\S]*)$/)?.[1]
   if (!detail) return []
-  return detail.split(/\r?\n|,\s+(?=\d[\d,]*\s)|\s+and\s+(?=\d[\d,]*\s)/).flatMap((line) => {
-    const match = line.trim().match(/^(\d[\d,]*)\s+(.+?)[.;]?$/)
-    return match ? [{ value: match[1].replaceAll(',', ''), label: match[2].trim() }] : []
-  })
+  // The server may wrap before or after "and", so a line can begin with "and 1 ...".
+  return detail
+    .split(/\r?\n|,\s+(?:and\s+)?(?=\d[\d,]*\s)|\s+and\s+(?=\d[\d,]*\s)/)
+    .flatMap((line) => {
+      const match = line.trim().match(/^(?:and\s+)?(\d[\d,]*)\s+(.+?)[.,;]?$/)
+      return match ? [{ value: match[1].replaceAll(',', ''), label: match[2].trim() }] : []
+    })
+}
+
+const total = (values: string[]) => values.reduce((sum, value) => sum + BigInt(value), 0n)
+
+/**
+ * A cut-off reply (for example "...1 amulet of disease r") must not be remembered as a
+ * separate item: replies end in a period and their listed quantities add up to the header.
+ */
+export function completeCategory(text: string): boolean {
+  if (!vaultKind(text) || !/\.\s*$/.test(text)) return false
+  const header = text.match(/^Your (?:guild )?vault contains (\d[\d,]*)\s/)?.[1]
+  const items = categoryItems(text)
+  return (
+    !header ||
+    !items.length ||
+    total(items.map(({ value }) => value)) === total([header.replaceAll(',', '')])
+  )
 }
 
 function quantities(vault: VaultMemory) {
@@ -243,7 +266,8 @@ export function vaultKind(text: string): VaultKind | undefined {
 
 /** Counts stay strings so large gold balances are never rounded. */
 export function parseInventory(text: string) {
-  if (!vaultKind(text)) return
+  // A cut-off overview could otherwise request a truncated category such as "am".
+  if (!vaultKind(text) || !/\.\s*$/.test(text)) return
   const entries = quantityEntries(text).map(({ value, label }) => ({ count: value, name: label }))
   if (!entries.length && !/contains\s+(?:nothing|no items|0 items)\b/.test(text)) return
   const categories = entries
@@ -254,6 +278,15 @@ export function parseInventory(text: string) {
   if (
     !categories.length &&
     entries.some(({ name, count }) => /^items?$/i.test(name) && /[1-9]/.test(count))
+  )
+    return
+  const items = entries.find(({ name }) => /^items?$/i.test(name))?.count
+  if (
+    items &&
+    categories.length &&
+    total(
+      entries.filter(({ name }) => !/^(?:gold|items?)$/i.test(name)).map(({ count }) => count),
+    ) !== BigInt(items)
   )
     return
   return { gold: entries.find(({ name }) => name === 'gold')?.count ?? '0', categories }

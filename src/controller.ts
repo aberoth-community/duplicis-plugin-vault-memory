@@ -7,7 +7,14 @@ import type {
   TextEvent,
   UtilitySession,
 } from '@duplicis/types'
-import { emptyMemory, parseInventory, recall, vaultKind, withHistory } from './memory'
+import {
+  completeCategory,
+  emptyMemory,
+  parseInventory,
+  recall,
+  vaultKind,
+  withHistory,
+} from './memory'
 import type { CharacterMemory, VaultKind, VaultMemory } from './memory'
 
 export const RESPONSE_TIMEOUT_MS = 5000
@@ -338,7 +345,7 @@ export class BankVaultMemoryController {
         .replace(/\s*\(\d+\)$/, '')
         .toLowerCase()
         .replace(/s$/, '')
-      if (!text.toLowerCase().includes(category)) return
+      if (!text.toLowerCase().includes(category) || !completeCategory(text)) return
       completed = Object.keys(scan.draft!.categories).length + 1
       total = completed + scan.remaining.length
     } else {
