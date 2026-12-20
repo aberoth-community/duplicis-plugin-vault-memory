@@ -1,0 +1,51 @@
+{
+  "access": ["Sidebar: vault icon", "Commands: vm, gvm"],
+  "intro": [
+    "Remembers what is in your private vault, your guild vault and your bank, so you can check them from anywhere."
+  ],
+  "sections": [
+    {
+      "title": "How it works",
+      "list": [
+        "**Automatic scans.** Visiting Gomald’s private or guild vault reads every category for you, showing “Updating Vault Memory: X of Y”. Leaving partway through cancels the scan and keeps your previous memory.",
+        "**Bank balance.** Your bank gold is remembered and added to the status bar when you are away from the bank.",
+        "**Sidebar.** Choose a character and private or guild storage to see remembered gold and items, and how long ago they were checked. Each category and item shows its gain (+x) or loss (-x) since the last scan.",
+        "**History chart.** Pick a category or item under **Plot quantity** and a **Time range** (1 day to 3 months) to see how its amount changed between visits."
+      ]
+    },
+    {
+      "title": "Chat commands",
+      "paragraphs": [
+        "**vm** (or **vaultmem**, **vaultmemory**) shows your private vault; **gvm** shows the guild vault. Add **items**, **gold**, **lastUpdate** or a category name to narrow it down, such as **vm scrolls**.",
+        "Memories are kept per character and per profile. Guild changes show what changed, not who changed it."
+      ]
+    }
+  ],
+  "options": [
+    {
+      "name": "Show vault sidebar",
+      "default": "On",
+      "text": "Shows the vault icon and panel. Scans and commands keep working when it is hidden."
+    },
+    {
+      "name": "Show bank balance outside the bank",
+      "default": "On",
+      "text": "Adds your last known bank balance to the status bar when you are not at the bank."
+    },
+    {
+      "name": "Gather memory on entry",
+      "default": "On",
+      "text": "Scans automatically when you enter a vault. Off stops new scans but keeps what is saved."
+    },
+    {
+      "name": "Vault command prefix regex",
+      "default": "vaultmemory|vaultmem|vm",
+      "text": "The words that recall your private vault, as a pattern with choices separated by **|**. For example, **stash|storage** lets you type **stash gold**."
+    },
+    {
+      "name": "Guild vault command prefix regex",
+      "default": "gvaultmemory|gvaultmem|gvm",
+      "text": "The same for the guild vault."
+    }
+  ]
+}

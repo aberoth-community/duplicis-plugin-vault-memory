@@ -15,7 +15,8 @@
     "LICENSE"
   ],
   "duplicis": {
-    "displayName": "vault memory"
+    "displayName": "vault memory",
+    "guide": "./dist/guide.json"
   },
   "engines": {
     "node": ">=22"
