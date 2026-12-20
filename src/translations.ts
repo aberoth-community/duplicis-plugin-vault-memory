@@ -26,6 +26,11 @@ export const ui = {
     ranges: { day: '1 day', week: '1 week', month: '1 month', threeMonths: '3 months' },
     history_details: 'History details',
     quantity: 'Quantity',
+    forget: 'Forget this vault',
+    forget_prompt:
+      'Forget the saved inventory and history for this storage? Bank gold is kept. This cannot be undone.',
+    forget_confirm: 'Forget',
+    cancel: 'Cancel',
     language: 'en',
   },
   es: {
@@ -56,6 +61,11 @@ export const ui = {
     ranges: { day: '1 día', week: '1 semana', month: '1 mes', threeMonths: '3 meses' },
     history_details: 'Detalles del historial',
     quantity: 'Cantidad',
+    forget: 'Olvidar esta bóveda',
+    forget_prompt:
+      '¿Olvidar el inventario y el historial guardados de este almacén? El oro del banco se conserva. No se puede deshacer.',
+    forget_confirm: 'Olvidar',
+    cancel: 'Cancelar',
     language: 'es',
   },
   'pt-BR': {
@@ -86,6 +96,11 @@ export const ui = {
     ranges: { day: '1 dia', week: '1 semana', month: '1 mês', threeMonths: '3 meses' },
     history_details: 'Detalhes do histórico',
     quantity: 'Quantidade',
+    forget: 'Esquecer este cofre',
+    forget_prompt:
+      'Esquecer o inventário e o histórico salvos deste armazenamento? O ouro do banco é mantido. Não é possível desfazer.',
+    forget_confirm: 'Esquecer',
+    cancel: 'Cancelar',
     language: 'pt-BR',
   },
 }

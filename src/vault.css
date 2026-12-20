@@ -62,3 +62,18 @@
   font-size: 0.85em;
   text-align: left;
 }
+.vault-memory .vault-forget-button {
+  align-self: flex-start;
+}
+.vault-memory .vault-forget {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid var(--color-error-500);
+  border-radius: 6px;
+}
+.vault-memory .vault-forget-actions {
+  display: flex;
+  gap: 8px;
+}

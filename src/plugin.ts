@@ -3,7 +3,7 @@ import { getChatSystem, registerCommand } from '@duplicis/plugin-chat-system'
 import { createBindings } from './bindings'
 import { BankVaultMemoryController } from './controller'
 import { emptyMemory, readMemory } from './memory'
-import type { CharacterMemory } from './memory'
+import type { CharacterMemory, VaultKind } from './memory'
 import { VaultView } from './view.svelte'
 import Icon from './components/Icon.svelte'
 import Menu from './components/Menu.svelte'
@@ -59,6 +59,14 @@ export class BankVaultMemoryPlugin extends Plugin {
         client.pluginUtils.forPlugin(this).report('Could not save bank and vault memory')
         getChatSystem()?.notify('Could not save bank and vault memory to the database.')
       })
+  }
+
+  /** Forget one character's private or guild vault, including its history; bank gold stays. */
+  forget(player: string, kind: VaultKind): void {
+    const memory = { ...(this.view.memories[player.toLowerCase()] ?? emptyMemory()) }
+    delete memory[kind]
+    this.controller?.forget(player, kind)
+    this.save(player, memory)
   }
 
   override async onLoad() {

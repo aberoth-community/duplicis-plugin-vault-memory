@@ -407,6 +407,15 @@ export class BankVaultMemoryController {
     this.interruptedScan = false
   }
 
+  /** Drop one storage from the active character's working copy so a later scan cannot restore it. */
+  forget(player: string, kind: VaultKind): void {
+    if (player.toLowerCase() !== this.player.toLowerCase()) return
+    if (this.scan?.kind === kind) this.stop()
+    const memory = { ...this.memory }
+    delete memory[kind]
+    this.memory = memory
+  }
+
   /** Called before the normal input path sends the user's Escape. */
   dismiss(): void {
     this.stop()

@@ -11,6 +11,8 @@
   let metric = $state('')
   let range: PlotRange = $state('week')
   let now = $state(Date.now())
+  /** The character and storage awaiting confirmation; switching either cancels it. */
+  let forgetting = $state('')
   const player = $derived(selected || plugin.view.current)
   const memory = $derived(plugin.view.memories[player])
   const vault = $derived(memory?.[kind])
@@ -130,6 +132,32 @@
         <p class="vault-note">
           {i18n.t.ui.history_note()}
         </p>
+      {/if}
+      {#if forgetting === `${player}:${kind}`}
+        <div class="vault-forget" role="alertdialog" aria-label={i18n.t.ui.forget()}>
+          <p>{i18n.t.ui.forget_prompt()}</p>
+          <div class="vault-forget-actions">
+            <button
+              class="btn btn-sm preset-filled-error-500"
+              type="button"
+              onclick={() => {
+                plugin.forget(player, kind)
+                forgetting = ''
+              }}>{i18n.t.ui.forget_confirm()}</button
+            >
+            <button
+              class="btn btn-sm preset-tonal-surface"
+              type="button"
+              onclick={() => (forgetting = '')}>{i18n.t.ui.cancel()}</button
+            >
+          </div>
+        </div>
+      {:else}
+        <button
+          class="btn btn-sm preset-tonal-error vault-forget-button"
+          type="button"
+          onclick={() => (forgetting = `${player}:${kind}`)}>{i18n.t.ui.forget()}</button
+        >
       {/if}
     {:else}
       <p>
