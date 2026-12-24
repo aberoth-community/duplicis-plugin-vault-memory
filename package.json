@@ -4,7 +4,7 @@
   "description": "Remember bank gold and private or guild vault inventories.",
   "type": "module",
   "main": "./dist/index.js",
-  "license": "LGPL-2.1-only",
+  "license": "SEE LICENSE IN LICENSE",
   "repository": {
     "type": "git",
     "url": "https://github.com/aberoth-community/duplicis-plugin-vault-memory.git"
