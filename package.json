@@ -1,6 +1,6 @@
 {
   "name": "@duplicis/plugin-bank-vault-memory",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Remember bank gold and private or guild vault inventories.",
   "type": "module",
   "main": "./dist/index.js",
@@ -15,7 +15,7 @@
     "LICENSE"
   ],
   "duplicis": {
-    "displayName": "vault memory",
+    "displayName": "Vault Memory",
     "guide": "./dist/guide.json"
   },
   "engines": {
